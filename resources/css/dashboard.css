@@ -1,0 +1,334 @@
+/* ============================================
+   DASHBOARD — DaniShop
+   ============================================ */
+
+.dash-body {
+    margin: 0;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: #f4efe6;
+}
+
+.navbar {
+    background-color: #faf7f2;
+    border-bottom: 1px solid rgba(15, 28, 46, 0.08);
+    padding: 0.9rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+}
+
+.navbar-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f1c2e;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    font-family: 'Fraunces', Georgia, serif;
+}
+
+.navbar-brand__mark {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.45rem;
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
+    color: white;
+    background: linear-gradient(145deg, #0d9488 0%, #0f1c2e 100%);
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.navbar-user-name {
+    color: #0f1c2e;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.role-badge-admin {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.role-badge-client {
+    background-color: #ccfbf1;
+    color: #115e59;
+}
+
+.logout-btn {
+    background-color: #0f1c2e;
+    color: white;
+    padding: 0.45rem 0.9rem;
+    border: none;
+    border-radius: 0.45rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.875rem;
+    transition: background 0.2s ease;
+}
+
+.logout-btn:hover {
+    background-color: #0f766e;
+}
+
+.admin-navbar {
+    background: linear-gradient(135deg, #0f1c2e 0%, #134e4a 100%);
+    border-bottom: none;
+}
+
+.admin-navbar .navbar-brand,
+.admin-navbar .navbar-user-name {
+    color: white;
+}
+
+.admin-navbar .logout-btn {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.admin-navbar .logout-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid #e5e0d8;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    background: white;
+    font-family: inherit;
+}
+
+.dashboard-container {
+    min-height: calc(100vh - 72px);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+}
+
+.dashboard-header {
+    margin-bottom: 2rem;
+}
+
+.dashboard-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.02em;
+    color: #0f1c2e;
+}
+
+.client .dashboard-title {
+    color: #0f766e;
+}
+
+.admin .dashboard-title {
+    color: #0f1c2e;
+}
+
+.dashboard-subtitle {
+    color: #3d4f66;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.section-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 1.15rem;
+    color: #0f1c2e;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.15rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    background: #faf7f2;
+    border-radius: 0.75rem;
+    padding: 1.35rem;
+    border: 1px solid rgba(15, 28, 46, 0.08);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    border-color: #0d9488;
+    box-shadow: 0 8px 24px rgba(15, 28, 46, 0.06);
+}
+
+.stat-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: #6b7280;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+}
+
+.stat-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #0f1c2e;
+    font-family: 'Fraunces', Georgia, serif;
+}
+
+.stat-change {
+    color: #0f766e;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.15rem;
+    margin-bottom: 2.5rem;
+}
+
+.action-card {
+    background: #faf7f2;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(15, 28, 46, 0.08);
+}
+
+.action-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f1c2e;
+    margin-bottom: 0.4rem;
+}
+
+.action-description {
+    color: #3d4f66;
+    font-size: 0.92rem;
+    margin-bottom: 1.15rem;
+    line-height: 1.45;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.7rem;
+    background-color: #0f1c2e;
+    color: white;
+    border: none;
+    border-radius: 0.45rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: background 0.2s ease;
+}
+
+.action-btn:hover:not(:disabled) {
+    background-color: #0f766e;
+    color: white;
+}
+
+.action-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.info-section {
+    background: #faf7f2;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(15, 28, 46, 0.08);
+}
+
+.info-section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #0f1c2e;
+}
+
+.info-list {
+    display: grid;
+    gap: 0.15rem;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(15, 28, 46, 0.08);
+    flex-wrap: wrap;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #0f1c2e;
+}
+
+.info-value {
+    color: #3d4f66;
+}
+
+.info-value strong {
+    color: #0f1c2e;
+}
+
+@media (max-width: 640px) {
+    .dashboard-container {
+        padding: 1.5rem 1rem 2.5rem;
+    }
+
+    .info-item {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}
